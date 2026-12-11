@@ -1,0 +1,27 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = '$directory$git_branch$git_status$cmd_duration$line_break$character'
+add_newline = true
+
+[directory]
+style = 'bold bright cyan'
+truncation_length = 4
+truncate_to_repo = false
+
+[git_branch]
+symbol = ''
+style = 'bold bright purple'
+format = 'on [$branch]($style) '
+
+[git_status]
+style = 'bold bright yellow'
+
+[cmd_duration]
+min_time = 2000
+style = 'bright yellow'
+format = 'took [$duration]($style) '
+
+[character]
+success_symbol = '[❯](bold bright green)'
+error_symbol = '[❯](bold bright red)'
+vimcmd_symbol = '[❮](bold bright green)'
