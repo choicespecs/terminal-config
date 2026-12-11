@@ -70,4 +70,4 @@ ZSH
 fi
 
 printf 'Open a new zsh tab to load the prompt.\n'
-printf 'Import the Terminal profile with: open "%s"\n' "$repo_dir/Catppuccin-Mocha.terminal"
+printf 'Apply the Terminal profile with: "%s"\n' "$repo_dir/apply-terminal.sh"

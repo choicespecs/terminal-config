@@ -12,16 +12,18 @@ shows the command in bold cyan while you type. Output retains its own colors.
 git clone https://github.com/choicespecs/terminal-config.git
 cd terminal-config
 ./install.sh
-open Catppuccin-Mocha.terminal
+./apply-terminal.sh
 ```
 
 Homebrew installs Starship if it is missing. The script backs up your
 existing zsh startup file before adding the prompt. To refresh the prompt
 after pulling changes, rerun `./install.sh`.
 
-In **Terminal → Settings → Profiles**, select **Catppuccin-Mocha** and
-click **Default**. Open a new tab to see the colors and prompt. Font and
-size are adjustable in the profile's **Text** tab.
+Run `./apply-terminal.sh` from Apple Terminal to apply the theme to that
+tab and make it the default for new tabs. If macOS prompts for permission
+to control Terminal, allow it to apply the profile. Open a new tab or run
+`exec zsh -l` to load the Starship prompt in the current tab. Font and size
+are adjustable in the profile's **Text** tab in **Terminal → Settings → Profiles**.
 
 The Terminal profile comes from [Catppuccin for Terminal.app](https://github.com/catppuccin/Terminal.app/tree/671f4e176c6223e66995a1d30d7ddd4e736721af)
 and is distributed under the included [MIT license](LICENSE-Catppuccin).
