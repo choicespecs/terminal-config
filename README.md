@@ -2,8 +2,9 @@
 
 A dark Catppuccin Mocha profile for Apple Terminal and a two-line Starship
 prompt for zsh. The top line shows your folder, Git branch and status, and
-the duration of commands that took at least two seconds. The prompt symbol
-turns red after a failed command. The prompt uses standard Unicode glyphs.
+the duration of commands that took at least two seconds. A cyan folder badge and a separate **RUN** label make each prompt easy to
+spot in the scrollback. The label turns red after a failed command, and zsh
+shows the command in bold cyan while you type. Output retains its own colors.
 
 ## Install
 

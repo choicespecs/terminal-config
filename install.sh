@@ -10,6 +10,7 @@ repo_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 zshrc="${ZDOTDIR:-$HOME}/.zshrc"
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/terminal-config"
 marker='# terminal-config Starship prompt'
+input_marker='# terminal-config command input styling'
 
 if ! command -v brew >/dev/null; then
   for brew_dir in /opt/homebrew/bin /usr/local/bin; do
@@ -30,12 +31,13 @@ fi
 mkdir -p "$config_dir" "$(dirname "$zshrc")"
 install -m 644 "$repo_dir/starship.toml" "$config_dir/starship.toml"
 
+if [[ -f "$zshrc" ]] && { ! grep -Fxq "$marker" "$zshrc" || ! grep -Fxq "$input_marker" "$zshrc"; }; then
+  backup=$(mktemp "${zshrc}.backup.XXXXXX")
+  cp -p "$zshrc" "$backup"
+  printf 'Backed up shell settings to %s\n' "$backup"
+fi
+
 if [[ ! -f "$zshrc" ]] || ! grep -Fxq "$marker" "$zshrc"; then
-  if [[ -f "$zshrc" ]]; then
-    backup=$(mktemp "${zshrc}.backup.XXXXXX")
-    cp -p "$zshrc" "$backup"
-    printf 'Backed up shell settings to %s\n' "$backup"
-  fi
   cat >> "$zshrc" <<'ZSH'
 
 # terminal-config Starship prompt
@@ -53,6 +55,16 @@ if [[ -o interactive && ${TERM:-dumb} != dumb ]]; then
     export STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/terminal-config/starship.toml"
     eval "$(starship init zsh)"
   fi
+fi
+ZSH
+fi
+
+if ! grep -Fxq "$input_marker" "$zshrc"; then
+  cat >> "$zshrc" <<'ZSH'
+
+# terminal-config command input styling
+if [[ -o interactive && ${TERM:-dumb} != dumb && -n ${STARSHIP_CONFIG:-} ]]; then
+  zle_highlight=( "${(@)zle_highlight:#default:*}" 'default:bold,fg=cyan' )
 fi
 ZSH
 fi
