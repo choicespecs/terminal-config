@@ -18,7 +18,7 @@ Homebrew installs Starship if it is missing. The script backs up your
 existing zsh startup file before adding the prompt. To refresh the prompt
 after pulling changes, rerun `./install.sh`.
 
-In **Terminal → Settings → Profiles**, select **catppuccin-mocha** and
+In **Terminal → Settings → Profiles**, select **Catppuccin-Mocha** and
 click **Default**. Open a new tab to see the colors and prompt. Font and
 size are adjustable in the profile's **Text** tab.
 
